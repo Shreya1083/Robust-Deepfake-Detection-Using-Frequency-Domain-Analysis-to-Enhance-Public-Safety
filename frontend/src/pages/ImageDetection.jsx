@@ -247,50 +247,10 @@ export default function ImageDetection() {
                     ) : (
                       <span>Session only (sign in to persist history)</span>
                     )}
-<<<<<<< HEAD
-
-                    {dwt.features && (
-                      <div className="dwt-metrics-table-wrap">
-                        <table className="dwt-table">
-                          <thead>
-                            <tr>
-                              <th>Subband</th>
-                              <th>Component Type</th>
-                              <th>Energy Ratio</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td><strong>LL</strong></td>
-                              <td>Low-Low (Approximation)</td>
-                              <td><span className="text-success">{(((dwt.features.subbands?.LL?.energy_ratio ?? dwt.features.energy_distribution?.ll_ratio ?? dwt.features.ll?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
-                            </tr>
-                            <tr>
-                              <td><strong>LH</strong></td>
-                              <td>Low-High (Horizontal Details)</td>
-                              <td><span className="text-accent">{(((dwt.features.subbands?.LH?.energy_ratio ?? dwt.features.energy_distribution?.lh_ratio ?? dwt.features.lh?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
-                            </tr>
-                            <tr>
-                              <td><strong>HL</strong></td>
-                              <td>High-Low (Vertical Details)</td>
-                              <td><span className="text-accent">{(((dwt.features.subbands?.HL?.energy_ratio ?? dwt.features.energy_distribution?.hl_ratio ?? dwt.features.hl?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
-                            </tr>
-                            <tr>
-                              <td><strong>HH</strong></td>
-                              <td>High-High (Diagonal Seams)</td>
-                              <td><span className="text-danger">{(((dwt.features.subbands?.HH?.energy_ratio ?? dwt.features.energy_distribution?.hh_ratio ?? dwt.features.hh?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
-                  </div>
-=======
                   </span>
                   <Link to="/history" className="history-inline-link">
                     View Detection History →
                   </Link>
->>>>>>> 05b1d18ab9d3fea370f3e3147bb71780909cac8c
                 </div>
                 <div className="action-buttons-grid">
                   <button className="btn btn-primary" onClick={() => setShowReport(true)}>
