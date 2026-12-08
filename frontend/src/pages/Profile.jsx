@@ -2,6 +2,16 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { apiGetHistoryStats } from '../services/api'
+import {
+  LogOutIcon,
+  FolderIcon,
+  LockIcon,
+  ShieldIcon,
+  DatabaseIcon,
+  BarChartIcon,
+  ImageIcon,
+  ActivityIcon,
+} from '../components/Icons'
 import './Profile.css'
 
 export default function Profile() {
@@ -54,7 +64,7 @@ export default function Profile() {
           <h2 className="profile-name">{user?.full_name || 'VeriFrame User'}</h2>
           <span className="profile-username">@{user?.username || 'user'}</span>
           <span className="badge badge-real" style={{ marginTop: '0.5rem' }}>
-            ● Verified Account
+            Verified Account
           </span>
 
           <div className="profile-details-list">
@@ -78,8 +88,8 @@ export default function Profile() {
             </div>
           </div>
 
-          <button className="btn btn-outline btn-logout-full" onClick={handleLogout}>
-            🚪 Sign Out of VeriFrame
+          <button className="btn btn-outline btn-logout-full" onClick={handleLogout} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+            <LogOutIcon size={16} /> Sign Out of VeriFrame
           </button>
         </div>
 
@@ -112,8 +122,8 @@ export default function Profile() {
             </div>
 
             <div className="metrics-footer">
-              <Link to="/history" className="btn btn-outline btn-sm">
-                📁 Open Full Detection History →
+              <Link to="/history" className="btn btn-outline btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <FolderIcon size={15} /> Open Full Detection History →
               </Link>
             </div>
           </div>
@@ -127,21 +137,21 @@ export default function Profile() {
 
             <div className="security-items">
               <div className="security-item">
-                <span className="sec-icon">🔒</span>
+                <span className="sec-icon"><LockIcon size={18} /></span>
                 <div>
                   <strong>Cryptographic Password Hashing</strong>
                   <p>Passwords are hashed with bcrypt and a high work factor. Plaintext credentials are never saved.</p>
                 </div>
               </div>
               <div className="security-item">
-                <span className="sec-icon">🛡️</span>
+                <span className="sec-icon"><ShieldIcon size={18} /></span>
                 <div>
                   <strong>HttpOnly Session Token</strong>
                   <p>JSON Web Tokens (JWT) are stored strictly in browser HttpOnly cookies to mitigate XSS exposure.</p>
                 </div>
               </div>
               <div className="security-item">
-                <span className="sec-icon">🗄️</span>
+                <span className="sec-icon"><DatabaseIcon size={18} /></span>
                 <div>
                   <strong>Isolated MongoDB Audit Scoping</strong>
                   <p>All detection records and file hashes are scoped strictly to your unique authenticated user account.</p>
@@ -153,14 +163,14 @@ export default function Profile() {
           {/* Quick Actions */}
           <div className="card profile-actions-card">
             <div className="quick-actions-row">
-              <Link to="/dashboard" className="btn btn-primary">
-                📊 Go to Dashboard
+              <Link to="/dashboard" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <BarChartIcon size={16} /> Go to Dashboard
               </Link>
-              <Link to="/image-detection" className="btn btn-outline">
-                🖼️ New Image Scan
+              <Link to="/image-detection" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <ImageIcon size={16} /> New Image Scan
               </Link>
-              <Link to="/frequency-analysis" className="btn btn-outline">
-                📡 Frequency Studio
+              <Link to="/frequency-analysis" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <ActivityIcon size={16} /> Frequency Studio
               </Link>
             </div>
           </div>

@@ -1,6 +1,18 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { apiGetHistory, apiGetHistoryStats, apiDeleteHistoryItem } from '../services/api'
+import {
+  SearchIcon,
+  RefreshIcon,
+  AlertTriangleIcon,
+  FolderIcon,
+  ImageIcon,
+  VideoIcon,
+  FileTextIcon,
+  TrashIcon,
+  ShieldIcon,
+  PrinterIcon,
+} from '../components/Icons'
 import './History.css'
 
 export default function History() {
@@ -105,7 +117,7 @@ export default function History() {
       <div className="card history-filter-card">
         <div className="filter-row">
           <div className="search-wrap">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon"><SearchIcon size={15} /></span>
             <input
               type="text"
               className="filter-search-input"
@@ -147,8 +159,8 @@ export default function History() {
               </select>
             </div>
 
-            <button className="btn btn-outline btn-refresh" onClick={() => { fetchStats(); fetchHistory() }}>
-              🔄 Refresh
+            <button className="btn btn-outline btn-refresh" onClick={() => { fetchStats(); fetchHistory() }} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+              <RefreshIcon size={15} /> Refresh
             </button>
           </div>
         </div>
@@ -162,12 +174,12 @@ export default function History() {
             <p className="text-muted">Loading forensic history records…</p>
           </div>
         ) : error ? (
-          <div className="alert alert-danger" style={{ margin: '1.5rem' }}>
-            ⚠️ {error}
+          <div className="alert alert-danger" style={{ margin: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <AlertTriangleIcon size={16} /> <span>{error}</span>
           </div>
         ) : history.length === 0 ? (
           <div className="table-empty">
-            <div className="empty-icon">📁</div>
+            <div className="empty-icon"><FolderIcon size={32} /></div>
             <h3>No Detection Records Found</h3>
             <p className="text-muted">
               {search || mediaFilter !== 'all' || resultFilter !== 'all'
@@ -175,8 +187,8 @@ export default function History() {
                 : 'You have not analyzed any media files yet.'}
             </p>
             <div className="empty-actions" style={{ marginTop: '1rem' }}>
-              <Link to="/image-detection" className="btn btn-primary">
-                🖼️ Run Image Detection
+              <Link to="/image-detection" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <ImageIcon size={16} /> Run Image Detection
               </Link>
             </div>
           </div>
@@ -213,7 +225,7 @@ export default function History() {
                       <td className="col-filename">
                         <div className="file-info-cell">
                           <span className="file-type-icon">
-                            {item.media_type === 'video' ? '🎬' : '🖼️'}
+                            {item.media_type === 'video' ? <VideoIcon size={16} /> : <ImageIcon size={16} />}
                           </span>
                           <div>
                             <span className="filename-text" title={item.filename}>
@@ -257,16 +269,18 @@ export default function History() {
                           className="btn btn-outline btn-sm"
                           onClick={() => setSelectedItem(item)}
                           title="View detailed forensic report"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
                         >
-                          📄 Report
+                          <FileTextIcon size={14} /> Report
                         </button>
                         <button
                           className="btn btn-danger-outline btn-sm"
                           onClick={(e) => handleDelete(item.id, e)}
                           disabled={deletingId === item.id}
                           title="Delete record"
+                          aria-label="Delete record"
                         >
-                          {deletingId === item.id ? '…' : '🗑️'}
+                          {deletingId === item.id ? '…' : <TrashIcon size={14} />}
                         </button>
                       </td>
                     </tr>
@@ -284,7 +298,7 @@ export default function History() {
           <div className="modal-card print-report" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div className="modal-brand">
-                <span className="modal-brand-icon">🛡️</span>
+                <span className="modal-brand-icon"><ShieldIcon size={20} /></span>
                 <div>
                   <h3>VeriFrame Forensic Inspection Report</h3>
                   <p className="text-muted" style={{ fontSize: '0.8rem' }}>AI-Powered Deepfake Detection System</p>
@@ -362,7 +376,7 @@ export default function History() {
                     </tr>
                     <tr>
                       <td>Face Alignment</td>
-                      <td>{selectedItem.face_detected ? '✅ Face detected and aligned' : '⚠️ Full frame fallback'}</td>
+                      <td>{selectedItem.face_detected ? 'Face detected and aligned' : 'Full frame fallback'}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -412,8 +426,8 @@ export default function History() {
             </div>
 
             <div className="modal-footer">
-              <button className="btn btn-primary" onClick={() => window.print()}>
-                🖨️ Print / Save PDF
+              <button className="btn btn-primary" onClick={() => window.print()} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <PrinterIcon size={16} /> Print / Save PDF
               </button>
               <button className="btn btn-outline" onClick={() => setSelectedItem(null)}>
                 Close

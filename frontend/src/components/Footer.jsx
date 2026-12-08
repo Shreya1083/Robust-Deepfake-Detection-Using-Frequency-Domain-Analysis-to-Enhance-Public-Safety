@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ShieldIcon } from './Icons'
 import './Footer.css'
 
 export default function Footer() {
@@ -7,7 +8,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand-section">
           <div className="footer-brand">
-            <span className="footer-brand-icon">🛡️</span>
+            <span className="footer-brand-icon"><ShieldIcon size={20} /></span>
             <span className="footer-brand-name">VeriFrame</span>
           </div>
           <p className="footer-tagline">AI-Powered Deepfake Detection System</p>

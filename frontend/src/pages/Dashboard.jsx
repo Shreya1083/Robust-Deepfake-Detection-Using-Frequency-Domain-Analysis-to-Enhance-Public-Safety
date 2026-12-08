@@ -9,6 +9,16 @@ import {
   detectVideo,
 } from '../services/api'
 import ForensicAnalysisSections from '../components/ForensicAnalysisSections'
+import {
+  ImageIcon,
+  VideoIcon,
+  UploadIcon,
+  FileTextIcon,
+  ActivityIcon,
+  SearchIcon,
+  FolderIcon,
+  TrashIcon,
+} from '../components/Icons'
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -200,7 +210,7 @@ export default function Dashboard() {
           {/* Functional Image Detection Card */}
           <div className="card action-card">
             <div className="action-card-header">
-              <div className="action-card-icon">🖼️</div>
+              <div className="action-card-icon"><ImageIcon size={22} /></div>
               <div>
                 <h3>Image Detection</h3>
                 <p>Analyze portraits for synthetic anomalies & GAN patterns</p>
@@ -224,7 +234,7 @@ export default function Dashboard() {
                     </div>
                   ) : (
                     <div className="quick-placeholder">
-                      <span className="upload-arrow">⬆️</span>
+                      <span className="upload-arrow"><UploadIcon size={22} /></span>
                       <span className="upload-text">Select Image to Analyze</span>
                       <span className="upload-types">JPG, PNG up to 20MB</span>
                     </div>
@@ -234,8 +244,8 @@ export default function Dashboard() {
 
               {quickImageFile && (
                 <div className="quick-action-bar">
-                  <span className="quick-filename" title={quickImageFile.name}>
-                    📄 {quickImageFile.name}
+                  <span className="quick-filename" title={quickImageFile.name} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <FileTextIcon size={14} /> {quickImageFile.name}
                   </span>
                   <button
                     className="btn btn-teal btn-sm"
@@ -266,7 +276,7 @@ export default function Dashboard() {
                       className={`badge ${quickImageResult.prediction === 'REAL' ? 'badge-real' : 'badge-fake'}`}
                       style={{ fontSize: '0.85rem', padding: '0.35rem 0.85rem' }}
                     >
-                      {quickImageResult.prediction === 'REAL' ? '✓ REAL' : '⚠️ DEEPFAKE'}
+                      {quickImageResult.prediction === 'REAL' ? 'REAL' : 'DEEPFAKE'}
                     </span>
                     <span className="quick-conf">
                       Confidence: {(quickImageResult.confidence * 100).toFixed(1)}%
@@ -330,7 +340,7 @@ export default function Dashboard() {
           {/* Functional Video Detection Card */}
           <div className="card action-card">
             <div className="action-card-header">
-              <div className="action-card-icon">🎥</div>
+              <div className="action-card-icon"><VideoIcon size={22} /></div>
               <div>
                 <h3>Video Detection</h3>
                 <p>Temporal analysis & frame extraction forensics</p>
@@ -349,13 +359,13 @@ export default function Dashboard() {
                 <label htmlFor="dashboard-video-upload" className="quick-upload-label">
                   {quickVideoFile ? (
                     <div className="quick-placeholder">
-                      <span className="upload-arrow">🎬</span>
+                      <span className="upload-arrow"><VideoIcon size={22} /></span>
                       <span className="upload-text">{quickVideoFile.name}</span>
                       <span className="upload-types">{(quickVideoFile.size / (1024 * 1024)).toFixed(1)} MB</span>
                     </div>
                   ) : (
                     <div className="quick-placeholder">
-                      <span className="upload-arrow">⬆️</span>
+                      <span className="upload-arrow"><UploadIcon size={22} /></span>
                       <span className="upload-text">Select Video to Analyze</span>
                       <span className="upload-types">MP4, AVI, MOV, WEBM</span>
                     </div>
@@ -365,8 +375,8 @@ export default function Dashboard() {
 
               {quickVideoFile && (
                 <div className="quick-action-bar">
-                  <span className="quick-filename" title={quickVideoFile.name}>
-                    🎥 {quickVideoFile.name}
+                  <span className="quick-filename" title={quickVideoFile.name} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <VideoIcon size={14} /> {quickVideoFile.name}
                   </span>
                   <button
                     className="btn btn-teal btn-sm"
@@ -449,7 +459,7 @@ export default function Dashboard() {
 
         <div className="grid-3 stats-grid">
           <div className="card summary-card">
-            <div className="summary-icon">🖼️</div>
+            <div className="summary-icon"><ImageIcon size={22} /></div>
             <div className="summary-info">
               <div className="summary-val">
                 {statsLoading ? <span className="spinner spinner-sm" /> : stats.images_analyzed}
@@ -460,7 +470,7 @@ export default function Dashboard() {
           </div>
 
           <div className="card summary-card">
-            <div className="summary-icon">🎥</div>
+            <div className="summary-icon"><VideoIcon size={22} /></div>
             <div className="summary-info">
               <div className="summary-val">
                 {statsLoading ? <span className="spinner spinner-sm" /> : stats.videos_analyzed}
@@ -471,7 +481,7 @@ export default function Dashboard() {
           </div>
 
           <div className="card summary-card">
-            <div className="summary-icon">⚡</div>
+            <div className="summary-icon"><ActivityIcon size={22} /></div>
             <div className="summary-info">
               <div className="summary-val">
                 {statsLoading ? <span className="spinner spinner-sm" /> : stats.recent_activity_count}
@@ -499,7 +509,7 @@ export default function Dashboard() {
         {/* History Filters */}
         <div className="card filter-bar">
           <div className="search-input-wrapper">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon"><SearchIcon size={15} /></span>
             <input
               type="text"
               className="search-input"
@@ -552,7 +562,7 @@ export default function Dashboard() {
             </div>
           ) : historyItems.length === 0 ? (
             <div className="history-empty-state">
-              <div className="empty-icon">📂</div>
+              <div className="empty-icon"><FolderIcon size={30} /></div>
               <h3>No Detection History Found</h3>
               <p>
                 {searchQuery || mediaFilter !== 'all' || resultFilter !== 'all'
@@ -582,7 +592,7 @@ export default function Dashboard() {
                   {historyItems.map(item => (
                     <tr key={item.id}>
                       <td className="filename-cell" title={item.filename}>
-                        <span className="file-icon">{item.media_type === 'video' ? '🎥' : '🖼️'}</span>
+                        <span className="file-icon">{item.media_type === 'video' ? <VideoIcon size={15} /> : <ImageIcon size={15} />}</span>
                         <span className="file-text">{item.filename}</span>
                       </td>
                       <td>
@@ -593,7 +603,7 @@ export default function Dashboard() {
                       <td>
                         {item.prediction ? (
                           <span className={`badge ${item.prediction === 'REAL' ? 'badge-real' : 'badge-fake'}`}>
-                            {item.prediction === 'REAL' ? '✓ REAL' : '⚠️ DEEPFAKE'}
+                            {item.prediction === 'REAL' ? 'REAL' : 'DEEPFAKE'}
                           </span>
                         ) : (
                           <span className="badge badge-warning">IN PROGRESS</span>
@@ -635,8 +645,9 @@ export default function Dashboard() {
                             className="btn btn-danger btn-sm"
                             onClick={(e) => handleDeleteHistory(item.id, e)}
                             title="Delete Record"
+                            aria-label="Delete Record"
                           >
-                            🗑️
+                            <TrashIcon size={14} />
                           </button>
                         </div>
                       </td>
@@ -705,7 +716,7 @@ export default function Dashboard() {
                 {selectedReport.face_detected != null && (
                   <div className="report-detail-row" style={{ marginTop: '1rem' }}>
                     <span className="text-secondary">Facial Region Detection:</span>
-                    <strong>{selectedReport.face_detected ? '✓ Face Isolated and Analyzed' : 'Full Image Scan'}</strong>
+                    <strong>{selectedReport.face_detected ? 'Face Isolated and Analyzed' : 'Full Image Scan'}</strong>
                   </div>
                 )}
 

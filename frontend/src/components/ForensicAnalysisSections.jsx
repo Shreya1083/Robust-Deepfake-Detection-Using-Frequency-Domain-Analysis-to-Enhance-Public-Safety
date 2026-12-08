@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CheckCircleIcon, AlertTriangleIcon, InfoIcon, FileTextIcon } from './Icons'
 import '../pages/ImageDetection.css'
 
 export function ProbBar({ label, value, colorVar }) {
@@ -154,8 +155,8 @@ export default function ForensicAnalysisSections({
         {includeVerdict && (
           <div className={`card verdict-card ${isReal ? 'verdict-real' : isFake ? 'verdict-fake' : ''}`}>
             <div className="verdict-header">
-              <div className="verdict-emoji-badge">
-                {isReal ? '✅' : isFake ? '🚨' : '❓'}
+              <div className="verdict-emoji-badge" style={{ color: isReal ? 'var(--success)' : isFake ? 'var(--danger)' : 'var(--text-muted)' }}>
+                {isReal ? <CheckCircleIcon size={28} /> : isFake ? <AlertTriangleIcon size={28} /> : <InfoIcon size={28} />}
               </div>
               <div className="verdict-details">
                 <span className="verdict-title-label">Detection Result</span>
@@ -187,7 +188,7 @@ export default function ForensicAnalysisSections({
               <h3>Uploaded Image Preview</h3>
             </div>
             <span className={`badge ${result.face_detected ? 'badge-real' : 'badge-neutral'}`}>
-              {result.face_detected ? '✓ Face Detected' : 'Full Frame Fallback'}
+              {result.face_detected ? 'Face Detected' : 'Full Frame Fallback'}
             </span>
           </div>
 
@@ -202,7 +203,7 @@ export default function ForensicAnalysisSections({
               ) : (
                 <div className="thumb-placeholder">Preview Unavailable</div>
               )}
-              <span className="click-to-zoom">🔍 Click to enlarge</span>
+              <span className="click-to-zoom">Click to enlarge</span>
             </div>
 
             <div
@@ -217,7 +218,7 @@ export default function ForensicAnalysisSections({
               ) : (
                 <div className="thumb-placeholder">Image Unavailable</div>
               )}
-              <span className="click-to-zoom">🔍 Click to enlarge</span>
+              <span className="click-to-zoom">Click to enlarge</span>
             </div>
           </div>
 
@@ -252,7 +253,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Input Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
 
                 <div className="visual-col" onClick={() => spatial.heatmap_b64 && setZoomImage({ src: `data:image/jpeg;base64,${spatial.heatmap_b64}`, title: 'Grad-CAM Activation Heatmap' })}>
@@ -266,7 +267,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Heatmap Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
 
                 <div className="visual-col" onClick={() => spatial.overlay_b64 && setZoomImage({ src: `data:image/jpeg;base64,${spatial.overlay_b64}`, title: 'Grad-CAM Saliency Overlay' })}>
@@ -280,7 +281,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Overlay Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
               </div>
 
@@ -305,7 +306,7 @@ export default function ForensicAnalysisSections({
             </>
           ) : (
             <div className="alert alert-danger" style={{ marginTop: '0.5rem' }}>
-              ⚠️ {spatial?.error || 'CNN spatial Grad-CAM analysis could not be generated for this image.'}
+              {spatial?.error || 'CNN spatial Grad-CAM analysis could not be generated for this image.'}
             </div>
           )}
         </div>
@@ -334,7 +335,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Input Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
 
                 <div className="visual-col" onClick={() => freq.magnitude_b64 && setZoomImage({ src: `data:image/jpeg;base64,${freq.magnitude_b64}`, title: 'FFT Magnitude Spectrum (Log BONE)' })}>
@@ -344,7 +345,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Spectrum Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
 
                 <div className="visual-col" onClick={() => freq.log_spectrum_b64 && setZoomImage({ src: `data:image/jpeg;base64,${freq.log_spectrum_b64}`, title: 'Colorized Power Spectrum (JET)' })}>
@@ -354,7 +355,7 @@ export default function ForensicAnalysisSections({
                   ) : (
                     <div className="thumb-placeholder">Spectrum Unavailable</div>
                   )}
-                  <span className="click-to-zoom">🔍 Click to enlarge</span>
+                  <span className="click-to-zoom">Click to enlarge</span>
                 </div>
               </div>
 
@@ -410,7 +411,7 @@ export default function ForensicAnalysisSections({
             </>
           ) : (
             <div className="alert alert-danger" style={{ marginTop: '0.5rem' }}>
-              ⚠️ {freq?.error || 'FFT frequency analysis could not be generated for this image.'}
+              {freq?.error || 'FFT frequency analysis could not be generated for this image.'}
             </div>
           )}
         </div>
@@ -454,7 +455,7 @@ export default function ForensicAnalysisSections({
                       <div className="thumb-placeholder">{band.key} Unavailable</div>
                     )}
                     <span className="dwt-band-desc">{band.desc}</span>
-                    {band.b64 && <span className="click-to-zoom">🔍 Click to enlarge</span>}
+                    {band.b64 && <span className="click-to-zoom">Click to enlarge</span>}
                   </div>
                 ))}
               </div>
@@ -471,7 +472,7 @@ export default function ForensicAnalysisSections({
                       alt="DWT Subbands 2x2"
                       className="dwt-subbands-thumb"
                     />
-                    <span className="click-to-zoom">🔍 Click to enlarge</span>
+                    <span className="click-to-zoom">Click to enlarge</span>
                   </div>
                 )}
 
@@ -521,7 +522,7 @@ export default function ForensicAnalysisSections({
             </>
           ) : (
             <div className="alert alert-danger" style={{ marginTop: '0.5rem' }}>
-              ⚠️ {dwt?.error || 'DWT wavelet analysis could not be generated for this image.'}
+              {dwt?.error || 'DWT wavelet analysis could not be generated for this image.'}
             </div>
           )}
         </div>
@@ -530,7 +531,7 @@ export default function ForensicAnalysisSections({
         {summary && (
           <div className="card forensic-summary-card">
             <div className="forensic-summary-header">
-              <span className="forensic-summary-icon">📋</span>
+              <span className="forensic-summary-icon"><FileTextIcon size={20} /></span>
               <div>
                 <h4>Holistic Forensic Analysis Summary</h4>
                 <p className="text-muted" style={{ fontSize: '0.8rem', margin: 0 }}>

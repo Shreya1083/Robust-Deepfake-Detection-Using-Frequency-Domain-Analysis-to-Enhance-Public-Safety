@@ -1,6 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { detectVideo } from '../services/api'
+import {
+  VideoIcon,
+  SearchIcon,
+  AlertTriangleIcon,
+  ShieldIcon,
+  CheckCircleIcon,
+  InfoIcon,
+  FileTextIcon,
+} from '../components/Icons'
 import './ImageDetection.css'
 import './VideoDetection.css'
 
@@ -116,7 +125,7 @@ export default function VideoDetection() {
                 </div>
               ) : (
                 <div className="video-placeholder">
-                  <div className="video-icon">🎬</div>
+                  <div className="video-icon"><VideoIcon size={36} /></div>
                   <h4>Select or drop a video file</h4>
                   <p className="text-muted">Portrait or interview videos with clear facial visibility work best</p>
                   <div className="upload-chips">
@@ -137,8 +146,8 @@ export default function VideoDetection() {
 
             <div className="video-actions">
               {file && !loading && (
-                <button className="btn btn-primary" onClick={analyze}>
-                  🔍 Run Video Verification
+                <button className="btn btn-primary" onClick={analyze} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <SearchIcon size={16} /> Run Video Verification
                 </button>
               )}
               {loading && (
@@ -149,14 +158,14 @@ export default function VideoDetection() {
               )}
               {file && (
                 <button className="btn btn-outline" onClick={reset}>
-                  ✕ Clear
+                  Clear
                 </button>
               )}
             </div>
 
             {error && (
-              <div className="alert alert-danger" style={{ marginTop: '1.25rem' }}>
-                ⚠️ {error}
+              <div className="alert alert-danger" style={{ marginTop: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <AlertTriangleIcon size={16} /> <span>{error}</span>
               </div>
             )}
           </div>
@@ -204,17 +213,17 @@ export default function VideoDetection() {
         <div className="video-results-col">
           {!result && !loading && (
             <div className="card result-placeholder">
-              <div className="placeholder-icon">🛡️</div>
+              <div className="placeholder-icon"><ShieldIcon size={40} /></div>
               <h3>Awaiting Video Analysis</h3>
               <p>
                 Upload a video file on the left and click &ldquo;Run Video Verification&rdquo; to inspect
                 keyframe predictions, temporal probability distribution, Grad-CAM heatmaps, and frequency spectra.
               </p>
               <div className="placeholder-tips">
-                <span className="tip-item">✓ Multi-frame ResNet18 facial verification</span>
-                <span className="tip-item">✓ Keyframe-by-keyframe probability timeline</span>
-                <span className="tip-item">✓ Representative frame Grad-CAM, 2D FFT &amp; 2D Haar DWT</span>
-                <span className="tip-item">✓ Automatic detection history logging</span>
+                <span className="tip-item">Multi-frame ResNet18 facial verification</span>
+                <span className="tip-item">Keyframe-by-keyframe probability timeline</span>
+                <span className="tip-item">Representative frame Grad-CAM, 2D FFT &amp; 2D Haar DWT</span>
+                <span className="tip-item">Automatic detection history logging</span>
               </div>
             </div>
           )}
@@ -232,7 +241,9 @@ export default function VideoDetection() {
               {/* Primary Determination */}
               <div className={`card verdict-card ${isReal ? 'verdict-real' : isFake ? 'verdict-fake' : ''}`}>
                 <div className="verdict-header">
-                  <div className="verdict-emoji-badge">{isReal ? '✅' : isFake ? '🚨' : '❓'}</div>
+                  <div className="verdict-emoji-badge" style={{ color: isReal ? 'var(--success)' : isFake ? 'var(--danger)' : 'var(--text-muted)' }}>
+                    {isReal ? <CheckCircleIcon size={28} /> : isFake ? <AlertTriangleIcon size={28} /> : <InfoIcon size={28} />}
+                  </div>
                   <div className="verdict-details">
                     <span className="verdict-title-label">Video Determination ({result.filename})</span>
                     <div className="verdict-badge-row">
@@ -347,7 +358,7 @@ export default function VideoDetection() {
                       {spatial.heatmap_b64 && (
                         <img src={`data:image/jpeg;base64,${spatial.heatmap_b64}`} alt="Grad-CAM Heatmap" className="forensic-thumb" />
                       )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
+                      <span className="click-to-zoom">Click to enlarge</span>
                     </div>
                     <div
                       className="visual-col"
@@ -357,7 +368,7 @@ export default function VideoDetection() {
                       {spatial.overlay_b64 && (
                         <img src={`data:image/jpeg;base64,${spatial.overlay_b64}`} alt="Grad-CAM Overlay" className="forensic-thumb" />
                       )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
+                      <span className="click-to-zoom">Click to enlarge</span>
                     </div>
                   </div>
                 </div>
@@ -433,7 +444,7 @@ export default function VideoDetection() {
               {result.analysis_summary && (
                 <div className="card summary-card">
                   <div className="summary-card-header">
-                    <span className="summary-icon">📋</span>
+                    <span className="summary-icon"><FileTextIcon size={20} /></span>
                     <div>
                       <h4>Multi-Frame Forensic Summary</h4>
                       <p className="text-muted" style={{ fontSize: '0.8rem', margin: 0 }}>

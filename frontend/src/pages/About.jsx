@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom'
+import { CpuIcon, ActivityIcon, LayersIcon } from '../components/Icons'
 import './About.css'
 
 const corePillars = [
   {
-    icon: '🧠',
+    icon: <CpuIcon size={24} />,
     title: 'CNN Spatial Analysis',
     subtitle: 'Structural & Pixel-Level Forensics',
     desc: 'Deep residual neural network architectures (ResNet18) analyze subtle blending boundaries, unnatural skin smoothing, warping artifacts, and illumination inconsistencies across facial landmarks.',
   },
   {
-    icon: '📡',
+    icon: <ActivityIcon size={24} />,
     title: 'FFT Frequency Analysis',
     subtitle: 'Global Spectral Domain Signatures',
     desc: 'Fast Fourier Transform converts facial crops into 2D magnitude spectrums. Azimuthally averaged radial power spectrums expose the unnatural high-frequency periodic patterns and power drop-offs characteristic of GAN generators.',
   },
   {
-    icon: '🌊',
+    icon: <LayersIcon size={24} />,
     title: 'DWT Wavelet Decomposition',
     subtitle: 'Multi-Resolution Spatial-Frequency Analysis',
     desc: '2D Discrete Wavelet Transform breaks media into approximation (LL) and detail sub-bands (LH, HL, HH), isolating horizontal lip borders, vertical nasal contours, and high-frequency diagonal synthesis noise.',

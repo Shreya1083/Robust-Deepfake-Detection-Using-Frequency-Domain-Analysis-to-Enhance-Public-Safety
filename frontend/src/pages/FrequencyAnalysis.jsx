@@ -1,6 +1,14 @@
 import { useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { analyzeFFT, analyzeDWT } from '../services/api'
+import {
+  LayersIcon,
+  ActivityIcon,
+  ShieldIcon,
+  AlertTriangleIcon,
+  BarChartIcon,
+  CpuIcon,
+} from '../components/Icons'
 import './FrequencyAnalysis.css'
 
 const ACCEPT = '.jpg,.jpeg,.png,.bmp'
@@ -244,9 +252,9 @@ export default function FrequencyAnalysis() {
       {/* Info Row */}
       <div className="info-row">
         {[
-          { icon: '🌊', label: '2D Discrete Wavelet Transform', desc: 'Haar multi-scale sub-band decomposition (LL, LH, HL, HH)' },
-          { icon: '📡', label: '2D Fast Fourier Transform', desc: 'Centered magnitude spectrum & 64 radial frequency bins' },
-          { icon: '🛡️', label: 'Artifact Identification', desc: 'Uncovers GAN transposed convolutions & diffusion high-freq anomalies' },
+          { icon: <LayersIcon size={20} />, label: '2D Discrete Wavelet Transform', desc: 'Haar multi-scale sub-band decomposition (LL, LH, HL, HH)' },
+          { icon: <ActivityIcon size={20} />, label: '2D Fast Fourier Transform', desc: 'Centered magnitude spectrum & 64 radial frequency bins' },
+          { icon: <ShieldIcon size={20} />, label: 'Artifact Identification', desc: 'Uncovers GAN transposed convolutions & diffusion high-freq anomalies' },
         ].map(c => (
           <div key={c.label} className="card info-chip">
             <span className="chip-icon">{c.icon}</span>
@@ -277,7 +285,7 @@ export default function FrequencyAnalysis() {
               </div>
             ) : (
               <div className="drop-placeholder">
-                <div className="drop-icon">🌊</div>
+                <div className="drop-icon"><ActivityIcon size={36} /></div>
                 <h3>Drag &amp; drop face image here</h3>
                 <p className="text-muted">or click to select from files</p>
                 <div className="upload-chips">
@@ -296,14 +304,14 @@ export default function FrequencyAnalysis() {
             {file && !loading && (
               <>
                 <button className="btn btn-primary btn-block" onClick={runAllAnalyses}>
-                  ✨ Analyze All (DWT + FFT)
+                  Analyze All (DWT + FFT)
                 </button>
                 <div className="upload-actions-sub">
                   <button className="btn btn-outline" onClick={runDWT}>
-                    🌊 Compute DWT
+                    Compute DWT
                   </button>
                   <button className="btn btn-outline" onClick={runFFT}>
-                    📡 Compute FFT
+                    Compute FFT
                   </button>
                 </div>
               </>
@@ -318,12 +326,12 @@ export default function FrequencyAnalysis() {
             )}
             {(file || dwtResult || fftResult) && (
               <button className="btn btn-ghost" onClick={reset}>
-                ✕ Reset Image
+                Reset Image
               </button>
             )}
           </div>
 
-          {error && <div className="alert alert-danger" style={{ marginTop: '0.75rem' }}>⚠️ {error}</div>}
+          {error && <div className="alert alert-danger" style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><AlertTriangleIcon size={16} /> <span>{error}</span></div>}
 
           {/* Educational Explainer */}
           <div className="card explainer-card" style={{ marginTop: '1rem' }}>
@@ -352,7 +360,7 @@ export default function FrequencyAnalysis() {
         <div className="fft-results-panel">
           {!dwtResult && !fftResult && !loading && (
             <div className="card result-placeholder">
-              <div className="placeholder-icon">🌊</div>
+              <div className="placeholder-icon"><ActivityIcon size={38} /></div>
               <h3>Awaiting Frequency Decomposition</h3>
               <p>Upload a facial image and select an analysis method to inspect its 2D Wavelet sub-bands and Fourier power distribution.</p>
             </div>
@@ -373,20 +381,23 @@ export default function FrequencyAnalysis() {
                 <button
                   className={`analysis-tab ${activeTab === 'dwt' ? 'active' : ''}`}
                   onClick={() => setActiveTab('dwt')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                 >
-                  🌊 DWT Wavelet Analysis {dwtResult ? '✓' : ''}
+                  <LayersIcon size={15} /> DWT Wavelet Analysis {dwtResult ? '(Ready)' : ''}
                 </button>
                 <button
                   className={`analysis-tab ${activeTab === 'fft' ? 'active' : ''}`}
                   onClick={() => setActiveTab('fft')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                 >
-                  📡 FFT Spectral Analysis {fftResult ? '✓' : ''}
+                  <ActivityIcon size={15} /> FFT Spectral Analysis {fftResult ? '(Ready)' : ''}
                 </button>
                 <button
                   className={`analysis-tab ${activeTab === 'both' ? 'active' : ''}`}
                   onClick={() => setActiveTab('both')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
                 >
-                  📊 Multi-Domain Comparison
+                  <BarChartIcon size={15} /> Multi-Domain Comparison
                 </button>
               </div>
 
@@ -401,7 +412,7 @@ export default function FrequencyAnalysis() {
                       <button className="btn btn-primary btn-sm" onClick={runDWT}>Run DWT Analysis</button>
                     </div>
                   ) : !dwtResult.success ? (
-                    <div className="alert alert-danger">⚠️ {dwtResult.error || 'DWT analysis failed.'}</div>
+                    <div className="alert alert-danger">{dwtResult.error || 'DWT analysis failed.'}</div>
                   ) : (
                     <div className="dwt-content">
                       {/* Sub-bands Grid View */}
@@ -653,7 +664,7 @@ export default function FrequencyAnalysis() {
                       <button className="btn btn-primary btn-sm" onClick={runFFT}>Run FFT Analysis</button>
                     </div>
                   ) : !fftResult.success ? (
-                    <div className="alert alert-danger">⚠️ {fftResult.error || 'FFT frequency analysis failed.'}</div>
+                    <div className="alert alert-danger">{fftResult.error || 'FFT frequency analysis failed.'}</div>
                   ) : (
                     <div className="fft-results">
                       {/* Spectral Visualizations */}
@@ -767,25 +778,25 @@ export default function FrequencyAnalysis() {
         <div className="card architecture-card">
           <div className="arch-flow">
             <div className="arch-box">
-              <span className="arch-icon">🧠</span>
+              <span className="arch-icon"><CpuIcon size={24} /></span>
               <strong>Spatial CNN</strong>
               <small>512-dim ResNet18 Embeddings</small>
             </div>
             <div className="arch-plus">+</div>
             <div className={`arch-box ${fftResult ? 'arch-active' : ''}`}>
-              <span className="arch-icon">📡</span>
+              <span className="arch-icon"><ActivityIcon size={24} /></span>
               <strong>2D FFT Spectrum</strong>
               <small>70-dim Frequency Vector</small>
             </div>
             <div className="arch-plus">+</div>
             <div className={`arch-box ${dwtResult ? 'arch-active' : ''}`}>
-              <span className="arch-icon">🌊</span>
+              <span className="arch-icon"><LayersIcon size={24} /></span>
               <strong>DWT Wavelets</strong>
               <small>28-dim Multi-scale Sub-bands</small>
             </div>
             <div className="arch-arrow">→</div>
             <div className="arch-box arch-output">
-              <span className="arch-icon">🛡️</span>
+              <span className="arch-icon"><ShieldIcon size={24} /></span>
               <strong>Multimodal Classifier</strong>
               <small>Unified Real / Deepfake Verdict</small>
             </div>

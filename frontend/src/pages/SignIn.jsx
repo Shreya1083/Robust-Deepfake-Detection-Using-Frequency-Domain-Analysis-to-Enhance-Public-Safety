@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { ShieldIcon, AlertTriangleIcon } from '../components/Icons'
 import './SignIn.css'
 
 export default function SignIn() {
@@ -62,7 +63,7 @@ export default function SignIn() {
       <div className="auth-card card">
         <div className="auth-header">
           <div className="auth-brand-badge">
-            <span className="auth-logo">🛡️</span>
+            <span className="auth-logo"><ShieldIcon size={20} /></span>
             <span className="auth-brand-title">VeriFrame</span>
           </div>
           <h2>Sign In to Your Account</h2>
@@ -71,13 +72,13 @@ export default function SignIn() {
 
         {successMsg && (
           <div className="alert alert-success" style={{ marginBottom: '1.25rem' }}>
-            ✓ {successMsg}
+            {successMsg}
           </div>
         )}
 
         {error && (
-          <div className="alert alert-danger" style={{ marginBottom: '1.25rem' }}>
-            ⚠️ {error}
+          <div className="alert alert-danger" style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <AlertTriangleIcon size={16} /> <span>{error}</span>
           </div>
         )}
 

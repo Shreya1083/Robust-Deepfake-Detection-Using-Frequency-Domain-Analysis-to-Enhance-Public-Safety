@@ -2,6 +2,15 @@ import { useState, useCallback, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { detectImage } from '../services/api'
 import ForensicAnalysisSections from '../components/ForensicAnalysisSections'
+import {
+  ImageIcon,
+  SearchIcon,
+  AlertTriangleIcon,
+  ShieldIcon,
+  FileTextIcon,
+  ActivityIcon,
+  PrinterIcon,
+} from '../components/Icons'
 import './ImageDetection.css'
 
 const ACCEPT = '.jpg,.jpeg,.png'
@@ -144,7 +153,7 @@ export default function ImageDetection() {
               </div>
             ) : (
               <div className="drop-placeholder">
-                <div className="drop-icon">🖼️</div>
+                <div className="drop-icon"><ImageIcon size={36} /></div>
                 <h3>Drag &amp; drop your image here</h3>
                 <p className="text-muted">or click anywhere to browse files</p>
                 <div className="upload-chips">
@@ -165,8 +174,8 @@ export default function ImageDetection() {
 
           <div className="upload-actions">
             {file && !loading && (
-              <button className="btn btn-primary btn-analyze" onClick={analyze}>
-                🔍 Run Forensic Analysis
+              <button className="btn btn-primary btn-analyze" onClick={analyze} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                <SearchIcon size={16} /> Run Forensic Analysis
               </button>
             )}
             {loading && (
@@ -177,20 +186,20 @@ export default function ImageDetection() {
             )}
             {(file || result) && (
               <button className="btn btn-outline" onClick={reset}>
-                ✕ Reset
+                Reset
               </button>
             )}
           </div>
 
           {error && (
-            <div className="alert alert-danger" style={{ marginTop: '1rem' }}>
-              ⚠️ {error}
+            <div className="alert alert-danger" style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <AlertTriangleIcon size={16} /> <span>{error}</span>
             </div>
           )}
 
           {/* Quick Guide Card */}
           <div className="card guide-card">
-            <h4>💡 How VeriFrame Analyzes Media</h4>
+            <h4>How VeriFrame Analyzes Media</h4>
             <ul className="guide-list">
               <li>
                 <strong>CNN Spatial Feature Analysis (Grad-CAM):</strong> ResNet18 convolutional layer gradients highlight the facial regions most influential to the model's prediction.
@@ -209,14 +218,14 @@ export default function ImageDetection() {
         <div className="results-panel">
           {!result && !loading && (
             <div className="card result-placeholder">
-              <div className="placeholder-icon">🛡️</div>
+              <div className="placeholder-icon"><ShieldIcon size={40} /></div>
               <h3>Awaiting Image Analysis</h3>
               <p>Upload a target image on the left and click "Run Forensic Analysis" to view complete spatial and frequency results.</p>
               <div className="placeholder-tips">
-                <span className="tip-item">✓ Spatial ResNet18 CNN inference with layer4 Grad-CAM</span>
-                <span className="tip-item">✓ 2D FFT magnitude spectrum &amp; radial frequency profile</span>
-                <span className="tip-item">✓ 2D Haar DWT LL, LH, HL, HH subband analysis</span>
-                <span className="tip-item">✓ Results securely recorded to detection history</span>
+                <span className="tip-item">Spatial ResNet18 CNN inference with layer4 Grad-CAM</span>
+                <span className="tip-item">2D FFT magnitude spectrum &amp; radial frequency profile</span>
+                <span className="tip-item">2D Haar DWT LL, LH, HL, HH subband analysis</span>
+                <span className="tip-item">Results securely recorded to detection history</span>
               </div>
             </div>
           )}
@@ -243,7 +252,7 @@ export default function ImageDetection() {
                   <span className="text-muted" style={{ fontSize: '0.825rem' }}>
                     History Record:{' '}
                     {result.history_id ? (
-                      <strong className="text-success">✓ Saved ({result.history_id})</strong>
+                      <strong className="text-success">Saved ({result.history_id})</strong>
                     ) : (
                       <span>Session only (sign in to persist history)</span>
                     )}
@@ -253,11 +262,11 @@ export default function ImageDetection() {
                   </Link>
                 </div>
                 <div className="action-buttons-grid">
-                  <button className="btn btn-primary" onClick={() => setShowReport(true)}>
-                    📄 View Complete Forensic Report
+                  <button className="btn btn-primary" onClick={() => setShowReport(true)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem' }}>
+                    <FileTextIcon size={16} /> View Complete Forensic Report
                   </button>
-                  <Link to="/frequency-analysis" className="btn btn-outline">
-                    📡 Open Standalone Frequency Studio
+                  <Link to="/frequency-analysis" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem' }}>
+                    <ActivityIcon size={16} /> Open Standalone Frequency Studio
                   </Link>
                 </div>
               </div>
@@ -272,7 +281,7 @@ export default function ImageDetection() {
           <div className="modal-card print-report" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <div className="modal-brand">
-                <span className="modal-brand-icon">🛡️</span>
+                <span className="modal-brand-icon"><ShieldIcon size={20} /></span>
                 <div>
                   <h3>VeriFrame Forensic Inspection Report</h3>
                   <p className="text-muted" style={{ fontSize: '0.8rem' }}>AI-Powered Deepfake Detection System</p>
@@ -380,8 +389,8 @@ export default function ImageDetection() {
             </div>
 
             <div className="modal-footer">
-              <button className="btn btn-primary" onClick={() => window.print()}>
-                🖨️ Print / Save PDF
+              <button className="btn btn-primary" onClick={() => window.print()} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <PrinterIcon size={16} /> Print / Save PDF
               </button>
               <button className="btn btn-outline" onClick={() => setShowReport(false)}>
                 Close

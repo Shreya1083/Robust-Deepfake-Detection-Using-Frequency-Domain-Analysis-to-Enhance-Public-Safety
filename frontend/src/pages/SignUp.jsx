@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { ShieldIcon, AlertTriangleIcon } from '../components/Icons'
 import './SignUp.css'
 
 export default function SignUp() {
@@ -105,7 +106,7 @@ export default function SignUp() {
       <div className="auth-card signup-card card">
         <div className="auth-header">
           <div className="auth-brand-badge">
-            <span className="auth-logo">🛡️</span>
+            <span className="auth-logo"><ShieldIcon size={20} /></span>
             <span className="auth-brand-title">VeriFrame</span>
           </div>
           <h2>Create VeriFrame Account</h2>
@@ -113,8 +114,8 @@ export default function SignUp() {
         </div>
 
         {error && (
-          <div className="alert alert-danger" style={{ marginBottom: '1.25rem' }}>
-            ⚠️ {error}
+          <div className="alert alert-danger" style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <AlertTriangleIcon size={16} /> <span>{error}</span>
           </div>
         )}
 
