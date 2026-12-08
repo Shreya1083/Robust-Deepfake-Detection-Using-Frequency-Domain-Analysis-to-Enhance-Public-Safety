@@ -225,22 +225,29 @@ class SpatialDetector:
         # 5. FFT Frequency Domain Analysis
         fft_analysis = {
             "status": "inactive",
+            "original_b64": None,
             "magnitude_b64": None,
             "log_spectrum_b64": None,
             "metrics": None,
+            "radial_profile": None,
             "explanation": None,
+            "error": None,
         }
         try:
             fft_res = run_fft_analysis(pil_image, generate_visuals=True)
             if fft_res.success and fft_res.features:
                 fft_analysis = {
                     "status": "active",
+                    "original_b64": fft_res.original_b64,
                     "magnitude_b64": fft_res.magnitude_b64,
                     "log_spectrum_b64": fft_res.log_spectrum_b64,
                     "metrics": fft_res.features.to_dict(),
                     "radial_profile": fft_res.features.radial_spectrum,
                     "explanation": fft_res.explanation,
+                    "error": None,
                 }
+            else:
+                fft_analysis["error"] = fft_res.error or "FFT analysis did not produce valid features."
         except Exception as e:
             logger.error("Error during FFT analysis: %s", e)
             fft_analysis["error"] = str(e)
@@ -248,6 +255,7 @@ class SpatialDetector:
         # 6. DWT Discrete Wavelet Analysis
         dwt_analysis = {
             "status": "inactive",
+            "original_b64": None,
             "subbands_b64": None,
             "combined_b64": None,
             "ll_b64": None,
@@ -257,6 +265,7 @@ class SpatialDetector:
             "features": None,
             "wavelet_type": "haar",
             "explanation": None,
+            "error": None,
         }
         try:
             dwt_res = run_dwt_analysis(pil_image, generate_visuals=True)
@@ -270,6 +279,7 @@ class SpatialDetector:
                 )
                 dwt_analysis = {
                     "status": "active",
+                    "original_b64": dwt_res.original_b64,
                     "subbands_b64": dwt_res.combined_b64,
                     "combined_b64": dwt_res.combined_b64,
                     "ll_b64": dwt_res.ll_b64,
@@ -279,7 +289,10 @@ class SpatialDetector:
                     "features": dwt_feat.to_dict(),
                     "wavelet_type": "haar",
                     "explanation": dwt_explanation,
+                    "error": None,
                 }
+            else:
+                dwt_analysis["error"] = dwt_res.error or "DWT wavelet decomposition did not produce valid features."
         except Exception as e:
             logger.error("Error during DWT analysis: %s", e)
             dwt_analysis["error"] = str(e)
@@ -304,6 +317,7 @@ class SpatialDetector:
             "deepfake_prob": round(deepfake_prob, 4),
             "face_detected": face_detected,
             "cropped_face": face_rgb if face_detected else None,
+            "analyzed_image": face_rgb,
             "spatial_analysis": spatial_analysis,
             "frequency_analysis": fft_analysis,
             "dwt_analysis": dwt_analysis,
@@ -348,11 +362,8 @@ class SpatialDetector:
         # DWT findings
         dwt_features = dwt_analysis.get("features")
         if dwt_features:
-            hh_ratio = (
-                dwt_features.get("subbands", {}).get("HH", {}).get("energy_ratio")
-                or dwt_features.get("hh", {}).get("energy_ratio")
-                or 0.0
-            ) * 100
+            hh_subband = dwt_features.get("subbands", {}).get("HH") or dwt_features.get("hh", {})
+            hh_ratio = hh_subband.get("energy_ratio", 0.0) * 100
             parts.append(
                 f"DWT Wavelet Decomposition: Diagonal detail subband (HH) contains {hh_ratio:.2f}% of total wavelet energy."
             )

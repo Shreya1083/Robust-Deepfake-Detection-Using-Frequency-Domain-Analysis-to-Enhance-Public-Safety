@@ -8,6 +8,7 @@ import {
   detectImage,
   detectVideo,
 } from '../services/api'
+import ForensicAnalysisSections from '../components/ForensicAnalysisSections'
 import './Dashboard.css'
 
 export default function Dashboard() {
@@ -116,15 +117,24 @@ export default function Dashboard() {
     if (!quickImageFile) return
     setQuickImageLoading(true)
     setQuickImageError(null)
+    setQuickImageResult(null)
     try {
       const fd = new FormData()
       fd.append('file', quickImageFile)
       const { data } = await detectImage(fd)
-      setQuickImageResult(data)
-      // Refresh user stats & history list
-      loadDashboardData()
+      if (data?.error && !data?.prediction) {
+        setQuickImageError(data.error)
+      } else {
+        setQuickImageResult(data)
+        // Refresh user stats & history list
+        loadDashboardData()
+      }
     } catch (err) {
-      setQuickImageError(err.response?.data?.detail || err.message || 'Image detection failed.')
+      if (!err.response) {
+        setQuickImageError('Cannot reach the VeriFrame backend server. Ensure FastAPI is running.')
+      } else {
+        setQuickImageError(err.response?.data?.detail || err.message || 'Image detection failed.')
+      }
     } finally {
       setQuickImageLoading(false)
     }
@@ -294,7 +304,15 @@ export default function Dashboard() {
                     >
                       View Report
                     </button>
-                    <Link to="/image-detection" className="btn btn-secondary btn-sm">
+                    <Link
+                      to="/image-detection"
+                      state={{
+                        preloadedResult: quickImageResult,
+                        preloadedPreview: quickImagePreview,
+                        preloadedFileName: quickImageFile?.name,
+                      }}
+                      className="btn btn-secondary btn-sm"
+                    >
                       Open in Studio →
                     </Link>
                   </div>
@@ -390,6 +408,36 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
+
+      {/* Complete Spatial, FFT & DWT Analysis for Quick Image Detection */}
+      {quickImageResult && (
+        <section className="dashboard-section" id="dashboard-forensic-results">
+          <div className="section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <div className="label">Image Forensic Inspection</div>
+              <h2>Spatial, FFT &amp; DWT Analysis Results</h2>
+              <p>Detailed CNN Grad-CAM, 2D Fast Fourier Transform, and 2D Haar Wavelet breakdown for {quickImageFile?.name || 'uploaded image'}.</p>
+            </div>
+            <button
+              className="btn btn-outline btn-sm"
+              onClick={() => {
+                setQuickImageResult(null)
+                setQuickImagePreview(null)
+                setQuickImageFile(null)
+                setQuickImageError(null)
+              }}
+            >
+              Clear Results
+            </button>
+          </div>
+          <ForensicAnalysisSections
+            result={quickImageResult}
+            preview={quickImagePreview}
+            fileName={quickImageFile?.name}
+            includeVerdict={true}
+          />
+        </section>
+      )}
 
       {/* Dashboard Summary — Calculated from Logged-in User's Actual Stored History */}
       <section className="dashboard-section">

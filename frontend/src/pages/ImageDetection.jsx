@@ -1,100 +1,51 @@
-import { useState, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useCallback, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { detectImage } from '../services/api'
+import ForensicAnalysisSections from '../components/ForensicAnalysisSections'
 import './ImageDetection.css'
 
 const ACCEPT = '.jpg,.jpeg,.png'
 const MAX_MB = 20
 
-function ProbBar({ label, value, colorVar }) {
-  const pct = (value * 100).toFixed(1)
-  return (
-    <div className="prob-row">
-      <div className="prob-label">
-        <span className="prob-name">{label}</span>
-        <span className="prob-pct">{pct}%</span>
-      </div>
-      <div className="progress-bar">
-        <div
-          className="progress-fill"
-          style={{ width: `${pct}%`, background: `var(${colorVar})` }}
-        />
-      </div>
-    </div>
-  )
-}
-
-function RadialChart({ spectrum }) {
-  if (!spectrum || spectrum.length === 0) return null
-  const W = 360, H = 130, N = spectrum.length
-  const pts = spectrum.map((v, i) => {
-    const x = (i / (N - 1)) * W
-    const y = H - v * (H - 15) - 8
-    return `${x.toFixed(1)},${y.toFixed(1)}`
-  }).join(' ')
-
-  return (
-    <div className="radial-chart-container">
-      <div className="chart-header">
-        <span className="chart-title">Azimuthally Averaged Radial Power Spectrum (64 Frequency Bins)</span>
-        <span className="chart-subtitle">Energy decay from DC Center (0) to Nyquist Frequency (64)</span>
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="130" className="chart-svg">
-        <defs>
-          <linearGradient id="radialSpecGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#10b981" />
-            <stop offset="35%" stopColor="#0d9488" />
-            <stop offset="100%" stopColor="#ef4444" />
-          </linearGradient>
-        </defs>
-        {/* Horizontal grid lines */}
-        {[0.25, 0.5, 0.75].map(v => (
-          <line
-            key={v}
-            x1="0"
-            y1={H - v * (H - 15) - 8}
-            x2={W}
-            y2={H - v * (H - 15) - 8}
-            stroke="var(--border)"
-            strokeWidth="1"
-            strokeDasharray="4,4"
-          />
-        ))}
-        {/* Spectral energy curve */}
-        <polyline points={pts} fill="none" stroke="url(#radialSpecGrad)" strokeWidth="2.5" />
-        {/* Band indicators */}
-        <line x1={W * 0.10} y1="0" x2={W * 0.10} y2={H} stroke="var(--border)" strokeWidth="1" strokeDasharray="2,3" />
-        <line x1={W * 0.40} y1="0" x2={W * 0.40} y2={H} stroke="var(--border)" strokeWidth="1" strokeDasharray="2,3" />
-        <text x="6" y={H - 4} fontSize="9" fill="var(--success)" fontWeight="700">LOW (0-10%)</text>
-        <text x={W * 0.15} y={H - 4} fontSize="9" fill="var(--accent)" fontWeight="700">MID (10-40%)</text>
-        <text x={W * 0.55} y={H - 4} fontSize="9" fill="var(--danger)" fontWeight="700">HIGH (40-100%)</text>
-      </svg>
-      <div className="chart-legend-row">
-        <span className="text-success">← Low Freq (Global Illumination)</span>
-        <span className="text-accent">Mid Freq (Facial Texture)</span>
-        <span className="text-danger">High Freq (Edges &amp; GAN Grids) →</span>
-      </div>
-    </div>
-  )
-}
-
 export default function ImageDetection() {
+  const location = useLocation()
+  const preloaded = location.state || {}
+
   const [file, setFile] = useState(null)
-  const [preview, setPreview] = useState(null)
+  const [preloadedFileName, setPreloadedFileName] = useState(preloaded.preloadedFileName || null)
+  const [preview, setPreview] = useState(preloaded.preloadedPreview || null)
   const [loading, setLoading] = useState(false)
-  const [result, setResult] = useState(null)
+  const [result, setResult] = useState(preloaded.preloadedResult || null)
   const [error, setError] = useState(null)
   const [dragging, setDragging] = useState(false)
   const [showReport, setShowReport] = useState(false)
-  const [zoomImage, setZoomImage] = useState(null)
+
+  useEffect(() => {
+    if (location.state?.preloadedResult) {
+      setResult(location.state.preloadedResult)
+      if (location.state.preloadedPreview) setPreview(location.state.preloadedPreview)
+      if (location.state.preloadedFileName) setPreloadedFileName(location.state.preloadedFileName)
+      setError(null)
+    }
+  }, [location.state])
 
   const handleFile = (f) => {
     if (!f) return
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png']
+    if (f.type && !validTypes.includes(f.type.toLowerCase())) {
+      setError(`Unsupported file type '${f.type}'. Please upload a JPG or PNG image.`)
+      return
+    }
+    if (f.size === 0) {
+      setError('Selected file is empty (0 bytes).')
+      return
+    }
     if (f.size > MAX_MB * 1024 * 1024) {
       setError(`File exceeds maximum size of ${MAX_MB} MB.`)
       return
     }
     setFile(f)
+    setPreloadedFileName(null)
     setResult(null)
     setError(null)
     const reader = new FileReader()
@@ -127,11 +78,17 @@ export default function ImageDetection() {
       const fd = new FormData()
       fd.append('file', file)
       const { data } = await detectImage(fd)
-      setResult(data)
+      if (data?.error && !data?.prediction) {
+        setError(data.error)
+      } else {
+        setResult(data)
+      }
     } catch (err) {
       const respData = err.response?.data
       let errText = 'Image analysis failed.'
-      if (typeof respData?.detail === 'string') {
+      if (!err.response) {
+        errText = 'Cannot reach the VeriFrame backend server. Ensure the FastAPI server is running.'
+      } else if (typeof respData?.detail === 'string') {
         errText = respData.detail
       } else if (err.message) {
         errText = err.message
@@ -144,21 +101,18 @@ export default function ImageDetection() {
 
   const reset = () => {
     setFile(null)
+    setPreloadedFileName(null)
     setPreview(null)
     setResult(null)
     setError(null)
     setShowReport(false)
-    setZoomImage(null)
   }
 
   const verdict = result?.prediction
   const isReal = verdict === 'REAL'
-  const isFake = verdict === 'DEEPFAKE'
-
   const spatial = result?.spatial_analysis
-  const freq = result?.frequency_analysis
-  const dwt = result?.dwt_analysis
   const summary = result?.analysis_summary
+  const displayName = result?.filename || file?.name || preloadedFileName || 'uploaded_image'
 
   return (
     <div className="page-container image-detection-page">
@@ -184,8 +138,8 @@ export default function ImageDetection() {
               <div className="preview-wrapper">
                 <img src={preview} alt="Inspection target" className="preview-img" />
                 <div className="preview-meta">
-                  <span className="file-name">{file?.name}</span>
-                  <span className="file-size">{(file?.size / 1024).toFixed(1)} KB</span>
+                  <span className="file-name">{file?.name || preloadedFileName || result?.filename}</span>
+                  <span className="file-size">{file?.size ? `${(file.size / 1024).toFixed(1)} KB` : 'Ready'}</span>
                 </div>
               </div>
             ) : (
@@ -239,13 +193,13 @@ export default function ImageDetection() {
             <h4>💡 How VeriFrame Analyzes Media</h4>
             <ul className="guide-list">
               <li>
-                <strong>Spatial Feature Analysis (Grad-CAM):</strong> ResNet18 convolutional layer gradients highlight the anatomical face regions most influential to the model's prediction.
+                <strong>CNN Spatial Feature Analysis (Grad-CAM):</strong> ResNet18 convolutional layer gradients highlight the facial regions most influential to the model's prediction.
               </li>
               <li>
-                <strong>FFT Frequency Analysis:</strong> 2D Fast Fourier Transform uncovers high-frequency energy anomalies and synthetic GAN upsampling patterns.
+                <strong>FFT Frequency Analysis:</strong> 2D Fast Fourier Transform uncovers high-frequency energy distribution and synthetic GAN upsampling patterns.
               </li>
               <li>
-                <strong>DWT Wavelet Decomposition:</strong> 2D Haar wavelets isolate horizontal, vertical, and diagonal detail boundaries to inspect boundary blending seams.
+                <strong>DWT Wavelet Analysis:</strong> 2D Haar wavelets isolate approximation (LL) and directional detail subbands (LH, HL, HH) to inspect multi-scale discontinuities.
               </li>
             </ul>
           </div>
@@ -261,7 +215,7 @@ export default function ImageDetection() {
               <div className="placeholder-tips">
                 <span className="tip-item">✓ Spatial ResNet18 CNN inference with layer4 Grad-CAM</span>
                 <span className="tip-item">✓ 2D FFT magnitude spectrum &amp; radial frequency profile</span>
-                <span className="tip-item">✓ 2D Haar DWT multi-scale subband analysis</span>
+                <span className="tip-item">✓ 2D Haar DWT LL, LH, HL, HH subband analysis</span>
                 <span className="tip-item">✓ Results securely recorded to detection history</span>
               </div>
             </div>
@@ -276,212 +230,24 @@ export default function ImageDetection() {
           )}
 
           {result && (
-            <div className="results-content">
-              {/* SECTION A: FINAL DETECTION RESULT */}
-              <div className={`card verdict-card ${isReal ? 'verdict-real' : isFake ? 'verdict-fake' : ''}`}>
-                <div className="verdict-header">
-                  <div className="verdict-emoji-badge">
-                    {isReal ? '✅' : isFake ? '🚨' : '❓'}
-                  </div>
-                  <div className="verdict-details">
-                    <span className="verdict-title-label">Primary Determination</span>
-                    <div className="verdict-badge-row">
-                      <span className={`badge ${isReal ? 'badge-real' : isFake ? 'badge-fake' : 'badge-neutral'}`}>
-                        {verdict || 'INCONCLUSIVE'}
-                      </span>
-                      <span className="confidence-text">
-                        Confidence: <strong>{result.confidence != null ? `${(result.confidence * 100).toFixed(1)}%` : '—'}</strong>
-                      </span>
-                    </div>
-                  </div>
-                </div>
+            <>
+              <ForensicAnalysisSections
+                result={result}
+                preview={preview}
+                fileName={displayName}
+                includeVerdict={true}
+              />
 
-                {/* Class Probabilities Bar */}
-                {result.real_prob != null && (
-                  <div className="verdict-probs-wrap">
-                    <ProbBar label="Authentic (REAL)" value={result.real_prob} colorVar="--success" />
-                    <ProbBar label="Manipulated (DEEPFAKE)" value={result.deepfake_prob} colorVar="--danger" />
-                  </div>
-                )}
-              </div>
-
-              {/* SECTION B: SPATIAL FEATURE ANALYSIS (CNN – GRAD-CAM) */}
-              {spatial && spatial.status === 'active' && (
-                <div className="card forensic-section-card">
-                  <div className="section-card-header">
-                    <div>
-                      <span className="badge badge-teal">Spatial Feature Analysis (CNN – Grad-CAM)</span>
-                      <h3>CNN Spatial Activation &amp; Saliency</h3>
-                    </div>
-                    <span className="badge badge-neutral">{spatial.architecture || 'ResNet18'}</span>
-                  </div>
-
-                  <p className="section-desc">
-                    {spatial.explanation || 'The CNN spatial analysis highlights facial regions that contributed most to the classification.'}
-                  </p>
-
-                  {/* 3-View Spatial Visualizations Grid */}
-                  <div className="visuals-trio-grid">
-                    <div className="visual-col" onClick={() => result.cropped_face_b64 && setZoomImage({ src: `data:image/jpeg;base64,${result.cropped_face_b64}`, title: 'Preprocessed Face Input' })}>
-                      <span className="visual-caption">1. Input Face Crop</span>
-                      {result.cropped_face_b64 ? (
-                        <img
-                          src={`data:image/jpeg;base64,${result.cropped_face_b64}`}
-                          alt="Input Face Crop"
-                          className="forensic-thumb"
-                        />
-                      ) : (
-                        <div className="thumb-placeholder">Face Not Cropped</div>
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-
-                    <div className="visual-col" onClick={() => spatial.heatmap_b64 && setZoomImage({ src: `data:image/jpeg;base64,${spatial.heatmap_b64}`, title: 'Grad-CAM Activation Heatmap' })}>
-                      <span className="visual-caption">2. Grad-CAM Heatmap</span>
-                      {spatial.heatmap_b64 ? (
-                        <img
-                          src={`data:image/jpeg;base64,${spatial.heatmap_b64}`}
-                          alt="Grad-CAM Heatmap"
-                          className="forensic-thumb"
-                        />
-                      ) : (
-                        <div className="thumb-placeholder">Heatmap Unavailable</div>
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-
-                    <div className="visual-col" onClick={() => spatial.overlay_b64 && setZoomImage({ src: `data:image/jpeg;base64,${spatial.overlay_b64}`, title: 'Grad-CAM Saliency Overlay' })}>
-                      <span className="visual-caption">3. Spatial Overlay</span>
-                      {spatial.overlay_b64 ? (
-                        <img
-                          src={`data:image/jpeg;base64,${spatial.overlay_b64}`}
-                          alt="Heatmap Overlay"
-                          className="forensic-thumb"
-                        />
-                      ) : (
-                        <div className="thumb-placeholder">Overlay Unavailable</div>
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-                  </div>
-
-                  {/* Spatial Technical Specs */}
-                  <div className="spatial-specs-grid">
-                    <div className="spec-item">
-                      <span className="spec-label">Feature Extraction Layer</span>
-                      <span className="spec-val">{spatial.target_layer || 'layer4 (Conv2d: 512 channels, 7×7)'}</span>
-                    </div>
-                    <div className="spec-item">
-                      <span className="spec-label">Extraction Status</span>
-                      <span className="spec-val text-success">● Active (Computed from Gradients)</span>
-                    </div>
-                    <div className="spec-item">
-                      <span className="spec-label">Influential Salient Regions</span>
-                      <span className="spec-val text-accent">{spatial.salient_regions || 'Facial contours'}</span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* SECTION C: FFT FREQUENCY ANALYSIS */}
-              {freq && freq.status === 'active' && (
-                <div className="card forensic-section-card">
-                  <div className="section-card-header">
-                    <div>
-                      <span className="badge badge-teal">Frequency Domain Analysis (2D FFT)</span>
-                      <h3>Spectral Magnitude &amp; Radial Distribution</h3>
-                    </div>
-                    <span className="badge badge-neutral">2D Fast Fourier Transform</span>
-                  </div>
-
-                  <p className="section-desc">
-                    {freq.explanation || 'Frequency analysis examines image patterns and frequency distributions that may reveal inconsistencies associated with image manipulation.'}
-                  </p>
-
-                  {/* FFT Visualizations */}
-                  <div className="visuals-trio-grid">
-                    <div className="visual-col" onClick={() => result.cropped_face_b64 && setZoomImage({ src: `data:image/jpeg;base64,${result.cropped_face_b64}`, title: 'Grayscale Spatial Input' })}>
-                      <span className="visual-caption">1. Grayscale Spatial Input</span>
-                      {result.cropped_face_b64 && (
-                        <img src={`data:image/jpeg;base64,${result.cropped_face_b64}`} alt="Grayscale Input" className="forensic-thumb" />
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-
-                    <div className="visual-col" onClick={() => freq.magnitude_b64 && setZoomImage({ src: `data:image/jpeg;base64,${freq.magnitude_b64}`, title: 'Log-Magnitude FFT Spectrum (BONE)' })}>
-                      <span className="visual-caption">2. Magnitude Spectrum (Log)</span>
-                      {freq.magnitude_b64 && (
-                        <img src={`data:image/jpeg;base64,${freq.magnitude_b64}`} alt="Magnitude Spectrum" className="forensic-thumb" />
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-
-                    <div className="visual-col" onClick={() => freq.log_spectrum_b64 && setZoomImage({ src: `data:image/jpeg;base64,${freq.log_spectrum_b64}`, title: 'Colorized Power Spectrum (JET)' })}>
-                      <span className="visual-caption">3. Power Distribution (JET)</span>
-                      {freq.log_spectrum_b64 && (
-                        <img src={`data:image/jpeg;base64,${freq.log_spectrum_b64}`} alt="Colorized Spectrum" className="forensic-thumb" />
-                      )}
-                      <span className="click-to-zoom">🔍 Click to enlarge</span>
-                    </div>
-                  </div>
-
-                  {/* Computed FFT Metrics */}
-                  {freq.metrics && (
-                    <div className="fft-metrics-container">
-                      <div className="metrics-chip-row">
-                        <div className="metric-chip">
-                          <span className="m-label">Low-Freq Energy (0–10%)</span>
-                          <span className="m-val text-success">{freq.metrics.low_energy_pct}%</span>
-                          <span className="m-sub">Global illumination</span>
-                        </div>
-                        <div className="metric-chip">
-                          <span className="m-label">Mid-Freq Energy (10–40%)</span>
-                          <span className="m-val text-accent">{freq.metrics.mid_energy_pct}%</span>
-                          <span className="m-sub">Facial texture</span>
-                        </div>
-                        <div className="metric-chip">
-                          <span className="m-label">High-Freq Energy (40–100%)</span>
-                          <span className="m-val text-danger">{freq.metrics.high_energy_pct}%</span>
-                          <span className="m-sub">Edges &amp; GAN artifacts</span>
-                        </div>
-                        <div className="metric-chip">
-                          <span className="m-label">High Energy Ratio</span>
-                          <span className="m-val">{freq.metrics.high_energy_ratio}</span>
-                          <span className="m-sub">Relative decay ratio</span>
-                        </div>
-                      </div>
-
-                      {/* Radial Power Profile Chart */}
-                      {freq.metrics.radial_spectrum && (
-                        <RadialChart spectrum={freq.metrics.radial_spectrum} />
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* SECTION D: DWT WAVELET ANALYSIS */}
-              {dwt && dwt.status === 'active' && (
-                <div className="card forensic-section-card">
-                  <div className="section-card-header">
-                    <div>
-                      <span className="badge badge-teal">Discrete Wavelet Transform (2D Haar DWT)</span>
-                      <h3>Multi-Scale Directional Subband Decomposition</h3>
-                    </div>
-                    <span className="badge badge-neutral">Haar Wavelet</span>
-                  </div>
-
-                  <p className="section-desc">
-                    {dwt.explanation || '2D DWT separates spatial information into multi-scale approximation and directional detail coefficients.'}
-                  </p>
-
-                  <div className="dwt-layout-row">
-                    {dwt.subbands_b64 && (
-                      <div className="dwt-visual-wrap" onClick={() => setZoomImage({ src: `data:image/jpeg;base64,${dwt.subbands_b64}`, title: '2D Haar DWT Subbands (LL, LH, HL, HH)' })}>
-                        <img src={`data:image/jpeg;base64,${dwt.subbands_b64}`} alt="DWT Subbands 2x2" className="dwt-subbands-thumb" />
-                        <span className="click-to-zoom">🔍 Click to enlarge (LL · LH · HL · HH)</span>
-                      </div>
+              <div className="card action-card" style={{ marginTop: '1.75rem' }}>
+                <div className="history-status-line">
+                  <span className="text-muted" style={{ fontSize: '0.825rem' }}>
+                    History Record:{' '}
+                    {result.history_id ? (
+                      <strong className="text-success">✓ Saved ({result.history_id})</strong>
+                    ) : (
+                      <span>Session only (sign in to persist history)</span>
                     )}
+<<<<<<< HEAD
 
                     {dwt.features && (
                       <div className="dwt-metrics-table-wrap">
@@ -519,29 +285,13 @@ export default function ImageDetection() {
                       </div>
                     )}
                   </div>
+=======
+                  </span>
+                  <Link to="/history" className="history-inline-link">
+                    View Detection History →
+                  </Link>
+>>>>>>> 05b1d18ab9d3fea370f3e3147bb71780909cac8c
                 </div>
-              )}
-
-              {/* SECTION E: ANALYSIS SUMMARY */}
-              {summary && (
-                <div className="card summary-card">
-                  <div className="summary-card-header">
-                    <span className="summary-icon">📋</span>
-                    <div>
-                      <h4>Holistic Forensic Analysis Summary</h4>
-                      <p className="text-muted" style={{ fontSize: '0.8rem', margin: 0 }}>
-                        Cross-domain synthesis of spatial activations, frequency spectra, and wavelet decompositions
-                      </p>
-                    </div>
-                  </div>
-                  <div className="summary-body">
-                    <p className="summary-text">{summary}</p>
-                  </div>
-                </div>
-              )}
-
-              {/* Action Buttons: View Report Modal & JSON */}
-              <div className="card action-card">
                 <div className="action-buttons-grid">
                   <button className="btn btn-primary" onClick={() => setShowReport(true)}>
                     📄 View Complete Forensic Report
@@ -551,25 +301,10 @@ export default function ImageDetection() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </div>
-
-      {/* Image Zoom Modal */}
-      {zoomImage && (
-        <div className="modal-backdrop" onClick={() => setZoomImage(null)}>
-          <div className="zoom-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h4>{zoomImage.title}</h4>
-              <button className="modal-close" onClick={() => setZoomImage(null)}>✕</button>
-            </div>
-            <div className="zoom-modal-body">
-              <img src={zoomImage.src} alt={zoomImage.title} className="zoom-large-img" />
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Forensic Report Modal */}
       {showReport && result && (
@@ -619,7 +354,7 @@ export default function ImageDetection() {
                   <tbody>
                     <tr>
                       <td>File Inspected</td>
-                      <td><strong>{result.filename || file?.name}</strong></td>
+                      <td><strong>{displayName}</strong></td>
                     </tr>
                     <tr>
                       <td>Spatial Model</td>
