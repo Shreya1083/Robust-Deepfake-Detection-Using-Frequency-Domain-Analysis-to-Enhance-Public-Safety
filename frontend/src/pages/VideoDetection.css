@@ -201,3 +201,120 @@
     grid-template-columns: 1fr;
   }
 }
+
+.video-left-col,
+.video-results-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.video-stat-chip {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.v-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.v-stat-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.keyframe-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.kf-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.kf-card.kf-real {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.kf-card.kf-fake {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.kf-card.kf-rep {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.kf-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.kf-meta {
+  padding: 0.4rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--bg-secondary);
+}
+
+.kf-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.kf-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.pill-real {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.pill-fake {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .video-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .keyframe-timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

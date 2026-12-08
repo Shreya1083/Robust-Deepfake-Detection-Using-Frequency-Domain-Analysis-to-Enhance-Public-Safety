@@ -12,6 +12,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from src.detector import SpatialDetector
+from src.video_processor import video_processor
 
 logger = logging.getLogger(__name__)
 
@@ -58,6 +59,9 @@ class ModelService:
 
     def predict_image(self, image_input) -> dict:
         return self._detector.predict_image(image_input)
+
+    def predict_video(self, video_path, num_frames: int = 12) -> dict:
+        return video_processor.analyze_video(video_path, detector=self._detector, num_frames=num_frames)
 
 
 # Single module-level instance — imported by all routes.

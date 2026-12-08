@@ -41,7 +41,11 @@ class SpatialDetector:
         device: Optional[torch.device] = None,
     ):
         self.device = device or get_default_device()
-        self.checkpoint_path = Path(checkpoint_path or (CHECKPOINTS_DIR / "resnet18_best.pth"))
+        if checkpoint_path is not None:
+            self.checkpoint_path = Path(checkpoint_path)
+        else:
+            improved_path = CHECKPOINTS_DIR / "resnet18_improved.pth"
+            self.checkpoint_path = improved_path if improved_path.exists() else (CHECKPOINTS_DIR / "resnet18_best.pth")
 
         self.face_extractor = FaceExtractor()
         self.transform = get_spatial_transforms(is_train=False, input_size=(224, 224))
@@ -141,11 +145,18 @@ class SpatialDetector:
             return {"is_ready": True, "error": "Invalid or empty image provided."}
 
         # 2. Face Detection & Padded Cropping
+        # Guard against double-cropping an already tightly cropped 224x224 face image
+        h_in, w_in = np_frame.shape[:2]
         face_result = self.face_extractor.extract_face(np_frame)
         face_detected = face_result.success and face_result.face_image is not None
 
         if face_detected:
-            face_bgr = face_result.face_image
+            bx, by, bw, bh = face_result.bbox or (0, 0, 0, 0)
+            area_ratio = (bw * bh) / max(float(h_in * w_in), 1.0)
+            if max(h_in, w_in) <= 280 and area_ratio >= 0.35:
+                face_bgr = np_frame
+            else:
+                face_bgr = face_result.face_image
             face_rgb = cv2.cvtColor(face_bgr, cv2.COLOR_BGR2RGB)
             pil_image = Image.fromarray(face_rgb)
         else:
@@ -337,7 +348,11 @@ class SpatialDetector:
         # DWT findings
         dwt_features = dwt_analysis.get("features")
         if dwt_features:
-            hh_ratio = dwt_features.get("hh", {}).get("energy_ratio", 0.0) * 100
+            hh_ratio = (
+                dwt_features.get("subbands", {}).get("HH", {}).get("energy_ratio")
+                or dwt_features.get("hh", {}).get("energy_ratio")
+                or 0.0
+            ) * 100
             parts.append(
                 f"DWT Wavelet Decomposition: Diagonal detail subband (HH) contains {hh_ratio:.2f}% of total wavelet energy."
             )

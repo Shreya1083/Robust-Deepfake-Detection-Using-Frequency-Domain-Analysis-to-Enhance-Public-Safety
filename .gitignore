@@ -7,6 +7,7 @@ venv/
 env/
 .venv/
 .env/
+.env
 
 # ---------- Python Cache ----------
 __pycache__/
@@ -23,6 +24,7 @@ dist/
 # ---------- Large Datasets ----------
 data/raw/*
 data/processed/*
+data/processed_expanded/*
 data/splits/*
 !data/README.md
 
@@ -32,6 +34,7 @@ models/checkpoints/*
 *.pt
 *.onnx
 *.h5
+*.npz
 
 # ---------- Temporary Files ----------
 *.tmp

@@ -196,14 +196,9 @@ def main():
             }, save_path)
             logger.info("--> Saved BEST model at Epoch %d (Val Acc: %.2f%%, Optimal Tau: %.2f)", epoch, v_acc * 100, thresh_metrics.get("threshold", 0.50))
 
-    # Save training history to json
-    history_file = CHECKPOINTS_DIR / "training_history.json"
-    with open(history_file, "w", encoding="utf-8") as f:
-        json.dump(history, f, indent=2)
-    logger.info("Saved training history to: %s", history_file)
-
     logger.info("Training complete. Best Epoch: %d (Val Acc: %.2f%%, Val Loss: %.4f)", best_epoch, best_val_acc * 100, best_val_loss)
 
 
 if __name__ == "__main__":
     main()
+

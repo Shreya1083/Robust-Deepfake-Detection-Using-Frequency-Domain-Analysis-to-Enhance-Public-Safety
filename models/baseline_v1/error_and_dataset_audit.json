@@ -1,0 +1,533 @@
+{
+  "error_analysis": {
+    "total_test_samples": 50,
+    "total_errors": 18,
+    "false_positives_real_as_fake": 6,
+    "false_negatives_fake_as_real": 12,
+    "fp_by_actor": {
+      "025": 2,
+      "026": 1,
+      "027": 3
+    },
+    "fn_by_category": {
+      "Deepfakes": 12
+    },
+    "fn_by_actor": {
+      "025": 4,
+      "028": 5,
+      "029": 3
+    },
+    "mean_lap_var_correct_real": 86.67,
+    "mean_lap_var_error_fp": 155.1,
+    "mean_lap_var_correct_fake": 372.74,
+    "mean_lap_var_error_fn": 61.37,
+    "train_sample_p_fake_real_mean": 0.3209,
+    "train_sample_p_fake_fake_mean": NaN,
+    "errors": [
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_025_f373.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.4525,
+        "fake_prob": 0.5475,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "025",
+        "source_video": "025.mp4",
+        "frame_idx": 373,
+        "quality": {
+          "laplacian_var": 52.92,
+          "brightness": 129.44,
+          "contrast": 36.53,
+          "edge_density": 0.0752,
+          "blockiness": 4.3,
+          "unique_color_bins": 5790,
+          "fft_high_pct": 0.0555,
+          "ahash": "1100001111011101100111011000100110111101010000010100000101000000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_025_f672.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.4896,
+        "fake_prob": 0.5104,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "025",
+        "source_video": "025.mp4",
+        "frame_idx": 672,
+        "quality": {
+          "laplacian_var": 68.89,
+          "brightness": 129.19,
+          "contrast": 40.01,
+          "edge_density": 0.089,
+          "blockiness": 4.7,
+          "unique_color_bins": 6719,
+          "fft_high_pct": 0.067,
+          "ahash": "1100001111011001100111011000000110001101010000010001100100000000",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_026_f289.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.4314,
+        "fake_prob": 0.5686,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "026",
+        "source_video": "026.mp4",
+        "frame_idx": 289,
+        "quality": {
+          "laplacian_var": 75.77,
+          "brightness": 77.68,
+          "contrast": 57.34,
+          "edge_density": 0.0593,
+          "blockiness": 3.68,
+          "unique_color_bins": 5818,
+          "fft_high_pct": 0.1773,
+          "ahash": "0000000001111000001111000011110000111100001111000011110000011100",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_027_f283.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.3553,
+        "fake_prob": 0.6447,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "027",
+        "source_video": "027.mp4",
+        "frame_idx": 283,
+        "quality": {
+          "laplacian_var": 279.1,
+          "brightness": 130.47,
+          "contrast": 63.83,
+          "edge_density": 0.0846,
+          "blockiness": 4.78,
+          "unique_color_bins": 8655,
+          "fft_high_pct": 0.2743,
+          "ahash": "1111111111001111110011111100111111000111110001100000011100000000",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": false
+        }
+      },
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_027_f31.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.4333,
+        "fake_prob": 0.5667,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "027",
+        "source_video": "027.mp4",
+        "frame_idx": 31,
+        "quality": {
+          "laplacian_var": 220.18,
+          "brightness": 149.66,
+          "contrast": 51.06,
+          "edge_density": 0.0976,
+          "blockiness": 4.18,
+          "unique_color_bins": 7904,
+          "fft_high_pct": 0.1508,
+          "ahash": "1000000000000011100000111000001110000111100001111100011110000000",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\real_faces\\ff_original_027_f94.png",
+        "ground_truth": "REAL",
+        "predicted": "DEEPFAKE",
+        "real_prob": 0.4683,
+        "fake_prob": 0.5317,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "original",
+        "actor_id": "027",
+        "source_video": "027.mp4",
+        "frame_idx": 94,
+        "quality": {
+          "laplacian_var": 233.73,
+          "brightness": 132.58,
+          "contrast": 65.38,
+          "edge_density": 0.0764,
+          "blockiness": 4.37,
+          "unique_color_bins": 8182,
+          "fft_high_pct": 0.2226,
+          "ahash": "1110110111001111111111111100111111000110110000100000001000000000",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": false
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_025_067_f224.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.5831,
+        "fake_prob": 0.4169,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "025",
+        "source_video": "025_067.mp4",
+        "frame_idx": 224,
+        "quality": {
+          "laplacian_var": 44.55,
+          "brightness": 130.03,
+          "contrast": 36.57,
+          "edge_density": 0.0723,
+          "blockiness": 4.09,
+          "unique_color_bins": 5543,
+          "fft_high_pct": 0.0379,
+          "ahash": "1100001110011001100111011000000110111101100010011001100100000001",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_025_067_f373.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.6821,
+        "fake_prob": 0.3179,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "025",
+        "source_video": "025_067.mp4",
+        "frame_idx": 373,
+        "quality": {
+          "laplacian_var": 49.53,
+          "brightness": 126.75,
+          "contrast": 35.77,
+          "edge_density": 0.0655,
+          "blockiness": 4.06,
+          "unique_color_bins": 6243,
+          "fft_high_pct": 0.0496,
+          "ahash": "1100001110011101100111011000000110001101100010011000100110000000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_025_067_f672.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.7009,
+        "fake_prob": 0.2991,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "025",
+        "source_video": "025_067.mp4",
+        "frame_idx": 672,
+        "quality": {
+          "laplacian_var": 54.59,
+          "brightness": 125.33,
+          "contrast": 35.85,
+          "edge_density": 0.0751,
+          "blockiness": 4.43,
+          "unique_color_bins": 5888,
+          "fft_high_pct": 0.0422,
+          "ahash": "1100001110011101100111011000000110011101100010011001100110000000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_025_067_f74.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.5656,
+        "fake_prob": 0.4344,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "025",
+        "source_video": "025_067.mp4",
+        "frame_idx": 74,
+        "quality": {
+          "laplacian_var": 46.68,
+          "brightness": 123.34,
+          "contrast": 36.75,
+          "edge_density": 0.0853,
+          "blockiness": 4.4,
+          "unique_color_bins": 6343,
+          "fft_high_pct": 0.0547,
+          "ahash": "1100001110011101100111011000000110001101110010010001100101000010",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_028_068_f130.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.583,
+        "fake_prob": 0.417,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "028",
+        "source_video": "028_068.mp4",
+        "frame_idx": 130,
+        "quality": {
+          "laplacian_var": 85.24,
+          "brightness": 101.32,
+          "contrast": 40.39,
+          "edge_density": 0.085,
+          "blockiness": 4.57,
+          "unique_color_bins": 5377,
+          "fft_high_pct": 0.0866,
+          "ahash": "1000101110011011100111011001100110111101100010011000100000001010",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_028_068_f217.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.6523,
+        "fake_prob": 0.3477,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "028",
+        "source_video": "028_068.mp4",
+        "frame_idx": 217,
+        "quality": {
+          "laplacian_var": 68.08,
+          "brightness": 92.08,
+          "contrast": 40.5,
+          "edge_density": 0.0751,
+          "blockiness": 4.16,
+          "unique_color_bins": 4814,
+          "fft_high_pct": 0.0806,
+          "ahash": "1000001110011111000111010000000100111101001110011001101010000010",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_028_068_f303.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.552,
+        "fake_prob": 0.448,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "028",
+        "source_video": "028_068.mp4",
+        "frame_idx": 303,
+        "quality": {
+          "laplacian_var": 83.53,
+          "brightness": 101.8,
+          "contrast": 41.85,
+          "edge_density": 0.0833,
+          "blockiness": 4.76,
+          "unique_color_bins": 5001,
+          "fft_high_pct": 0.0861,
+          "ahash": "1000101110011111100111011001100110111101100111001001100000001011",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_028_068_f390.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.6223,
+        "fake_prob": 0.3777,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "028",
+        "source_video": "028_068.mp4",
+        "frame_idx": 390,
+        "quality": {
+          "laplacian_var": 83.01,
+          "brightness": 106.51,
+          "contrast": 41.84,
+          "edge_density": 0.0761,
+          "blockiness": 4.79,
+          "unique_color_bins": 4774,
+          "fft_high_pct": 0.0667,
+          "ahash": "1000001110011011100111011001100100111101100111011001100010001001",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_028_068_f43.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.721,
+        "fake_prob": 0.279,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "028",
+        "source_video": "028_068.mp4",
+        "frame_idx": 43,
+        "quality": {
+          "laplacian_var": 68.41,
+          "brightness": 100.87,
+          "contrast": 42.69,
+          "edge_density": 0.0738,
+          "blockiness": 4.65,
+          "unique_color_bins": 4296,
+          "fft_high_pct": 0.0704,
+          "ahash": "1000101110011101100111010011110100111101001111010001100000001000",
+          "quality_flag": "sharp_normal",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_029_048_f124.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.5639,
+        "fake_prob": 0.4361,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "029",
+        "source_video": "029_048.mp4",
+        "frame_idx": 124,
+        "quality": {
+          "laplacian_var": 48.86,
+          "brightness": 76.78,
+          "contrast": 53.78,
+          "edge_density": 0.0439,
+          "blockiness": 3.11,
+          "unique_color_bins": 6908,
+          "fft_high_pct": 0.1332,
+          "ahash": "0000000100111001001111000011110010111100001111000011100000111000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_029_048_f208.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.59,
+        "fake_prob": 0.41,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "029",
+        "source_video": "029_048.mp4",
+        "frame_idx": 208,
+        "quality": {
+          "laplacian_var": 52.54,
+          "brightness": 80.26,
+          "contrast": 54.38,
+          "edge_density": 0.0455,
+          "blockiness": 3.15,
+          "unique_color_bins": 6768,
+          "fft_high_pct": 0.113,
+          "ahash": "0000000100111001001111010011110000111100001111000011100000111000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      },
+      {
+        "filepath": "data\\processed\\fake_faces\\ff_Deepfakes_029_048_f374.png",
+        "ground_truth": "DEEPFAKE",
+        "predicted": "REAL",
+        "real_prob": 0.5804,
+        "fake_prob": 0.4196,
+        "dataset_source": "FaceForensics++ C23",
+        "category": "Deepfakes",
+        "actor_id": "029",
+        "source_video": "029_048.mp4",
+        "frame_idx": 374,
+        "quality": {
+          "laplacian_var": 51.42,
+          "brightness": 77.35,
+          "contrast": 52.5,
+          "edge_density": 0.05,
+          "blockiness": 3.06,
+          "unique_color_bins": 6973,
+          "fft_high_pct": 0.1316,
+          "ahash": "0000000100111001001111010011110000111100101111000011100000111000",
+          "quality_flag": "blurry",
+          "crop_re_detected": true
+        }
+      }
+    ]
+  },
+  "dataset_audit": {
+    "total_active_samples": 485,
+    "real_count": 230,
+    "fake_count": 255,
+    "corrupted_count": 0,
+    "exact_sha256_duplicate_groups": 0,
+    "near_ahash_duplicate_groups": 15,
+    "near_dup_examples": [
+      [
+        "data\\processed\\real_faces\\ff_original_003_f106.png",
+        "data\\processed\\real_faces\\ff_original_003_f30.png",
+        "data\\processed\\real_faces\\ff_original_003_f90.png"
+      ],
+      [
+        "data\\processed\\real_faces\\ff_original_005_f115.png",
+        "data\\processed\\real_faces\\ff_original_005_f57.png"
+      ],
+      [
+        "data\\processed\\real_faces\\ff_original_005_f269.png",
+        "data\\processed\\real_faces\\ff_original_005_f288.png"
+      ],
+      [
+        "data\\processed\\real_faces\\ff_original_009_f176.png",
+        "data\\processed\\real_faces\\ff_original_009_f294.png",
+        "data\\processed\\real_faces\\ff_original_009_f411.png"
+      ],
+      [
+        "data\\processed\\real_faces\\ff_original_011_f442.png",
+        "data\\processed\\real_faces\\ff_original_011_f474.png"
+      ]
+    ],
+    "resolutions": {
+      "224x224x3": 485
+    },
+    "category_distribution": {
+      "REAL:original": 230,
+      "FAKE:Deepfakes": 85,
+      "FAKE:Face2Face": 60,
+      "FAKE:FaceSwap": 55,
+      "FAKE:NeuralTextures": 55
+    },
+    "unique_real_actors": 30,
+    "unique_fake_actors": 30,
+    "face_re_detection_rate_pct": 98.14,
+    "active_lap_var_min_median_max": [
+      14.35,
+      102.94,
+      3544.99
+    ],
+    "active_unique_color_bins_min_median": [
+      2543,
+      5314
+    ],
+    "quarantined_cartoon_color_bins_median": 884,
+    "low_complexity_or_cartoon_flagged": 1,
+    "flagged_details": [
+      [
+        "data\\processed\\fake_faces\\ff_NeuralTextures_015_919_f240.png",
+        {
+          "laplacian_var": 14.35,
+          "brightness": 83.26,
+          "contrast": 41.08,
+          "edge_density": 0.02,
+          "blockiness": 1.88,
+          "unique_color_bins": 3137,
+          "fft_high_pct": 0.033,
+          "ahash": "0000010000111110001111000011111000111111001111100011111000011110",
+          "quality_flag": "blurry"
+        }
+      ]
+    ]
+  }
+}

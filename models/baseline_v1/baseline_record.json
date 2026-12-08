@@ -1,0 +1,49 @@
+{
+  "baseline_name": "resnet18_v1_ff_c23_paired",
+  "checkpoint_backup": "models/baseline_v1/resnet18_best.pth",
+  "splits_backup": "data/splits_baseline_v1",
+  "dataset": {
+    "source": "FaceForensics++ C23",
+    "real_face_crops": 230,
+    "fake_face_crops": 255,
+    "train_samples": 385,
+    "val_samples": 50,
+    "test_samples": 50,
+    "train_actors": "000-019",
+    "val_actors": "020-024",
+    "test_actors": "025-029"
+  },
+  "training_config": {
+    "architecture": "SpatialResNet18 (ImageNet pretrained)",
+    "frozen_layers": "conv1 through layer3",
+    "trainable_layers": "layer4 (lr=3e-5) + classifier (dropout=0.5, lr=4e-4)",
+    "optimizer": "AdamW (weight_decay=1e-3)",
+    "scheduler": "CosineAnnealingLR (T_max=12, eta_min=1e-6)",
+    "batch_size": 16,
+    "epochs": 12,
+    "best_epoch": 4
+  },
+  "validation_metrics": {
+    "val_loss": 0.6368,
+    "val_acc": 0.64,
+    "optimal_threshold": 0.51,
+    "threshold_metrics": {
+      "accuracy": 0.66,
+      "precision": 0.8333,
+      "recall": 0.4,
+      "fpr": 0.08,
+      "f1": 0.5405
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.51,
+    "accuracy": 0.64,
+    "precision": 0.6842,
+    "recall": 0.52,
+    "f1_score": 0.5909,
+    "roc_auc": 0.6288,
+    "fpr": 0.24,
+    "fnr": 0.48,
+    "confusion_matrix": [[19, 6], [12, 13]]
+  }
+}
