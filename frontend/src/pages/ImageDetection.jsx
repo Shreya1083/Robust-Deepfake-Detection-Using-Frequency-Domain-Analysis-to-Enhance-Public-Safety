@@ -497,22 +497,22 @@ export default function ImageDetection() {
                             <tr>
                               <td><strong>LL</strong></td>
                               <td>Low-Low (Approximation)</td>
-                              <td><span className="text-success">{(dwt.features.ll.energy_ratio * 100).toFixed(2)}%</span></td>
+                              <td><span className="text-success">{(((dwt.features.subbands?.LL?.energy_ratio ?? dwt.features.energy_distribution?.ll_ratio ?? dwt.features.ll?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
                             </tr>
                             <tr>
                               <td><strong>LH</strong></td>
                               <td>Low-High (Horizontal Details)</td>
-                              <td><span className="text-accent">{(dwt.features.lh.energy_ratio * 100).toFixed(2)}%</span></td>
+                              <td><span className="text-accent">{(((dwt.features.subbands?.LH?.energy_ratio ?? dwt.features.energy_distribution?.lh_ratio ?? dwt.features.lh?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
                             </tr>
                             <tr>
                               <td><strong>HL</strong></td>
                               <td>High-Low (Vertical Details)</td>
-                              <td><span className="text-accent">{(dwt.features.hl.energy_ratio * 100).toFixed(2)}%</span></td>
+                              <td><span className="text-accent">{(((dwt.features.subbands?.HL?.energy_ratio ?? dwt.features.energy_distribution?.hl_ratio ?? dwt.features.hl?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
                             </tr>
                             <tr>
                               <td><strong>HH</strong></td>
                               <td>High-High (Diagonal Seams)</td>
-                              <td><span className="text-danger">{(dwt.features.hh.energy_ratio * 100).toFixed(2)}%</span></td>
+                              <td><span className="text-danger">{(((dwt.features.subbands?.HH?.energy_ratio ?? dwt.features.energy_distribution?.hh_ratio ?? dwt.features.hh?.energy_ratio ?? 0) * 100)).toFixed(2)}%</span></td>
                             </tr>
                           </tbody>
                         </table>
