@@ -6,6 +6,7 @@ Grad-CAM spatial feature analysis, FFT frequency decomposition, and DWT wavelets
 Automatically persists detection result in user's MongoDB history if authenticated.
 """
 
+import asyncio
 import base64
 import io
 import logging
@@ -48,7 +49,8 @@ async def detect_image(
         )
 
     # --- Read bytes -----------------------------------------------------------
-    raw_bytes = await file.read()
+    read_res = file.read()
+    raw_bytes = await read_res if asyncio.iscoroutine(read_res) else read_res
     if len(raw_bytes) > MAX_SIZE_BYTES:
         raise HTTPException(status_code=413, detail="File exceeds 20 MB limit.")
     if len(raw_bytes) == 0:
@@ -64,17 +66,23 @@ async def detect_image(
     logger.info("Running forensic inference on uploaded image '%s' (size=%s)", file.filename, pil_image.size)
     result = model_service.predict_image(pil_image)
 
-    # --- Encode cropped face as base64 for JSON transport --------------------
-    cropped_b64 = None
-    if result.get("cropped_face") is not None:
+    if result.get("error") and not result.get("prediction"):
+        raise HTTPException(status_code=400, detail=result["error"])
+
+    def _rgb_to_b64(arr) -> Optional[str]:
+        if arr is None:
+            return None
         try:
-            face_arr = result["cropped_face"]  # numpy RGB
-            face_pil = Image.fromarray(face_arr.astype(np.uint8))
+            pil_arr = Image.fromarray(arr.astype(np.uint8))
             buf = io.BytesIO()
-            face_pil.save(buf, format="JPEG", quality=90)
-            cropped_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+            pil_arr.save(buf, format="JPEG", quality=90)
+            return base64.b64encode(buf.getvalue()).decode("utf-8")
         except Exception:
-            cropped_b64 = None
+            return None
+
+    # --- Encode cropped face & analyzed image as base64 for JSON transport ----
+    cropped_b64 = _rgb_to_b64(result.get("cropped_face"))
+    analyzed_b64 = _rgb_to_b64(result.get("analyzed_image")) or cropped_b64
 
     spatial_analysis = result.get("spatial_analysis")
     frequency_analysis = result.get("frequency_analysis")
@@ -129,6 +137,7 @@ async def detect_image(
         "deepfake_prob": result.get("deepfake_prob"),
         "face_detected": result.get("face_detected"),
         "cropped_face_b64": cropped_b64,
+        "analyzed_image_b64": analyzed_b64,
         "spatial_analysis": spatial_analysis,
         "frequency_analysis": frequency_analysis,
         "dwt_analysis": dwt_analysis,
